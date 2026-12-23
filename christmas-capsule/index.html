@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b24">
+  <title>Christmas Capsule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./">Christmas <span>✦</span> Capsule</a>
+    <nav><button class="text-btn" id="homeBtn">Home</button><button class="outline-btn" id="ownerBtn">My capsule</button></nav>
+  </header>
+
+  <main>
+    <section id="homeView" class="hero">
+      <p class="eyebrow">A little surprise is on its way</p>
+      <h1>Some gifts are worth<br><em>the wait.</em></h1>
+      <p class="lead">Send a message, leave a little surprise, or share a gift. Seal it inside a Christmas Capsule and open it when the day arrives.</p>
+      <div class="countdown" id="countdown">
+        <div><strong id="days">--</strong><small>DAYS</small></div>
+        <div><strong id="hours">--</strong><small>HOURS</small></div>
+        <div><strong id="minutes">--</strong><small>MINUTES</small></div>
+        <div><strong id="seconds">--</strong><small>SECONDS</small></div>
+      </div>
+      <div class="hero-actions">
+        <button class="gold-btn" id="createHeroBtn">Create my capsule</button>
+        <button class="outline-btn" id="findHeroBtn">Open a capsule link</button>
+      </div>
+      <p class="small muted">Have a capsule link? Open it directly, or paste it below.</p>
+      <form id="openLinkForm" class="link-form"><input id="capsuleLink" placeholder="Paste a capsule link or enter its name" aria-label="Capsule link"><button class="gold-btn">Open</button></form>
+      <div class="feature-grid">
+        <article><span>💌</span><h3>Gift a message</h3><p>Write something kind, funny, or heartfelt.</p></article>
+        <article><span>📱</span><h3>Gift via GCash</h3><p>Scan the capsule owner's QR code and send directly.</p></article>
+        <article><span>🔒</span><h3>Open on Christmas</h3><p>Messages stay sealed until December 25.</p></article>
+      </div>
+    </section>
+
+    <section id="createView" class="panel narrow hidden">
+      <button class="back-btn" data-go="home">← Back</button>
+      <p class="eyebrow">Your own corner of Christmas</p><h2>Create your capsule</h2>
+      <p class="muted small">No account or password. After creating it, save your private owner link somewhere safe.</p>
+      <form id="capsuleForm">
+        <label>Display name</label><input id="displayName" maxlength="50" required placeholder="e.g. Ken">
+        <label>Choose your capsule link</label><div class="slug-input"><span>your-site/?capsule=</span><input id="slug" maxlength="30" pattern="[a-zA-Z0-9-]+" required placeholder="yourname"></div>
+        <label>GCash number or payment name <span class="muted">(optional)</span></label><input id="gcashDetails" maxlength="100" placeholder="Optional label to help senders identify you">
+        <label>Upload your GCash QR code <span class="muted">(optional)</span></label><input id="qrFile" type="file" accept="image/png,image/jpeg,image/webp">
+        <img id="qrOwnerPreview" class="qr-preview hidden" alt="GCash QR preview">
+        <p class="small muted">Your QR code will be visible to anyone who opens your public capsule. Upload only a payment QR you are comfortable sharing.</p>
+        <button class="gold-btn full" id="createCapsuleBtn">Create my capsule</button>
+      </form>
+    </section>
+
+    <section id="ownerView" class="hidden">
+      <div class="section-head"><div><p class="eyebrow">Your Christmas corner</p><h2>My capsule</h2><p class="muted small" id="ownerName"></p></div><button class="outline-btn" id="homeFromOwnerBtn">Home</button></div>
+      <div class="panel">
+        <div class="capsule-share"><div><p class="eyebrow">Your public capsule</p><h2 id="dashName">Your capsule</h2><p class="muted small" id="dashUrl"></p></div><button class="outline-btn" id="copyLinkBtn">Copy sharing link</button></div>
+        <div class="panel" style="margin-top:18px">
+          <p class="eyebrow">Private owner access</p>
+          <p class="small muted">This private link is your key. Anyone who has it may access your capsule, so do not share it publicly.</p>
+          <button class="outline-btn" id="copyOwnerBtn">Copy private owner link</button>
+        </div>
+        <div class="stats"><div><strong id="giftTotal">—</strong><span>sealed gifts</span></div><div><strong id="unlockStatus">Locked</strong><span>capsule status</span></div></div>
+        <p class="muted small" id="lockNotice">Your gifts will be revealed on December 25.</p>
+        <div id="ownerGiftList" class="gift-list"><p class="muted small">Your gifts will appear here when the capsule unlocks.</p></div>
+      </div>
+    </section>
+
+    <section id="publicView" class="hidden">
+      <button class="back-btn" data-go="home">← Home</button>
+      <div class="public-hero">
+        <p class="eyebrow">A Christmas surprise for</p><div class="big-icon">🎄</div><h1 id="publicName">Someone special</h1>
+        <p class="lead" id="publicIntro">Leave a little joy in their Christmas Capsule.</p>
+        <div class="lock-pill" id="publicLock">🔒 Gifts are sealed until December 25</div>
+      </div>
+      <div class="public-grid">
+        <div class="panel">
+          <p class="eyebrow">Send a little Christmas joy</p><h2>Leave a gift</h2>
+          <div class="tabs"><button class="tab active" data-type="message">💌 A message</button><button class="tab" data-type="gcash">📱 GCash gift</button></div>
+          <form id="giftForm">
+            <label>Your name <span class="muted">(or leave blank for anonymous)</span></label><input id="senderName" maxlength="50" placeholder="Secret Santa">
+            <div id="messageFields"><label>Your message</label><textarea id="giftMessage" maxlength="1200" required placeholder="Write something warm for Christmas..."></textarea></div>
+            <div id="gcashFields" class="hidden">
+              <div class="qr-card"><p class="small muted">Scan this QR using GCash to send a gift directly to the capsule owner.</p><img id="publicQr" class="qr-preview hidden" alt="Recipient's GCash QR code"><p id="noQrText" class="muted small">The capsule owner hasn't added a GCash QR code.</p><p id="gcashLabel" class="small"></p></div>
+              <label>Optional message</label><textarea id="gcashMessage" maxlength="500" placeholder="A little something for you. Merry Christmas!"></textarea>
+              <p class="tiny muted">GCash payments happen directly in GCash. This website does not collect or verify payments.</p>
+            </div>
+            <button class="gold-btn full" id="sendGiftBtn">Seal this message</button>
+          </form>
+          <p class="tiny muted">Your gift will remain private to the capsule owner until the Christmas unlock date.</p>
+          <p class="tiny muted" id="giftThanks" aria-live="polite"></p>
+        </div>
+        <aside class="panel how-panel"><div class="big-icon">🎁</div><h3>Some gifts are worth waiting for.</h3><p class="muted small">Your message is sealed away until Christmas Day. Come back then to see the surprise you sent become part of their celebration.</p><div class="divider"></div><p class="eyebrow">The little rules</p><p class="small muted">Be kind. Don't share private information. GCash gifts are optional and sent directly using the QR code.</p></aside>
+      </div>
+    </section>
+  </main>
+  <footer>Made with a little Christmas magic · Christmas Capsule</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
